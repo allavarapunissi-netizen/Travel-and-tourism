@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Terrene — Curated travel and tourism journeys across coastal sanctuaries, alpine peaks, and timeless cultural capitals." />
+  <title>Terrene — Curated Travel &amp; Tourism</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Terrene Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4" />
+          <path d="M2.8 14.2C6.4 10.8 9.2 10.8 12 13.4C14.8 16 17.6 16 21.2 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="15.8" cy="7.4" r="1.4" fill="currentColor" />
+        </svg>
+        <span class="brand-name">Terrene</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#planner">Trip Planner</a>
+        <a href="#journal">Journal</a>
+        <a href="#testimonials">Stories</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn wishlist-trigger" id="wishlistTrigger" type="button" aria-label="Open saved destinations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm open-booking-btn" type="button" data-trip="Custom Journey">Book a Trip</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#destinations">Destinations</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#planner">Trip Planner</a>
+      <a href="#journal">Journal</a>
+      <a href="#testimonials">Stories</a>
+      <button class="btn btn-primary open-booking-btn" type="button" data-trip="Custom Journey">Book a Trip</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img src="images/hero-amalfi.png" alt="Golden hour view over the Amalfi Coast cliffside village and turquoise Mediterranean sea" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light">Bespoke Travel &amp; Slow Tourism</p>
+        <h1 class="hero-title">Where every horizon<br /><em>becomes a story.</em></h1>
+        <p class="hero-subtitle">Thoughtfully crafted itineraries across coastal sanctuaries, alpine peaks, and timeless cultural capitals — designed for unhurried discovery.</p>
+
+        <!-- Floating Search Bar -->
+        <form class="search-bar" id="heroSearchForm" aria-label="Search destinations">
+          <div class="search-field">
+            <label for="searchDestination">Destination</label>
+            <input type="text" id="searchDestination" name="destination" list="destinationOptions" placeholder="Where to next?" autocomplete="off" />
+            <datalist id="destinationOptions">
+              <option value="Amalfi Coast"></option>
+              <option value="Kyoto"></option>
+              <option value="Swiss Alps"></option>
+              <option value="Ubud, Bali"></option>
+              <option value="Marrakech"></option>
+              <option value="Patagonia"></option>
+              <option value="Santorini"></option>
+              <option value="Mediterranean Sailing"></option>
+            </datalist>
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field">
+            <label for="searchMonth">When</label>
+            <select id="searchMonth" name="month">
+              <option value="">Any season</option>
+              <option value="Spring">Spring (Mar – May)</option>
+              <option value="Summer">Summer (Jun – Aug)</option>
+              <option value="Autumn">Autumn (Sep – Nov)</option>
+              <option value="Winter">Winter (Dec – Feb)</option>
+            </select>
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field search-field-travelers">
+            <label for="searchTravelers">Travelers</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="heroDecTravelers" aria-label="Decrease travelers">−</button>
+              <span id="heroTravelersValue">2</span>
+              <button type="button" class="stepper-btn" id="heroIncTravelers" aria-label="Increase travelers">+</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent search-submit">
+            <span>Explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="hero-metrics">
+          <div>
+            <strong>48</strong>
+            <span>Curated regions</span>
+          </div>
+          <div>
+            <strong>4.9 / 5</strong>
+            <span>Traveler rating</span>
+          </div>
+          <div>
+            <strong>12+ yrs</strong>
+            <span>Local expertise</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Destinations -->
+    <section class="section destinations-section" id="destinations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">Signature Destinations</p>
+            <h2 class="section-title">Places chosen for <em>light &amp; rhythm</em></h2>
+          </div>
+          <p class="section-desc">Explore handpicked escapes across continents. Save your favorites, preview day-by-day itineraries, and tailor any trip to your pace.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter destinations by category">
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="pill" type="button" data-filter="Coastal" role="tab" aria-selected="false">Coastal</button>
+            <button class="pill" type="button" data-filter="Alpine" role="tab" aria-selected="false">Alpine</button>
+            <button class="pill" type="button" data-filter="Cultural" role="tab" aria-selected="false">Cultural</button>
+            <button class="pill" type="button" data-filter="Island" role="tab" aria-selected="false">Island</button>
+            <button class="pill" type="button" data-filter="Adventure" role="tab" aria-selected="false">Adventure</button>
+          </div>
+          <div class="results-meta">
+            <span id="resultsCount">8 destinations</span>
+            <button class="text-link hidden" id="clearFiltersBtn" type="button">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid" aria-live="polite">
+          <!-- Cards populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Pillars / Experiences -->
+    <section class="section experiences-section" id="experiences">
+      <div class="container">
+        <div class="experiences-layout">
+          <div class="experiences-intro reveal">
+            <p class="eyebrow">The Terrene Approach</p>
+            <h2 class="section-title">Travel slower.<br /><em>Feel more deeply.</em></h2>
+            <p class="section-desc">We partner with family-run estates, independent historians, and local chefs so every journey unfolds away from the crowds and close to the culture.</p>
+            <div class="experience-feature-img">
+              <img src="images/dest-sailing.png" alt="Wooden sailboat anchored in a turquoise Mediterranean cove" />
+              <div class="floating-caption">
+                <span>Featured Season</span>
+                <strong>Private Ionian &amp; Amalfi Charters</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillars-grid reveal">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Boutique Sanctuaries</h3>
+              <p>Restored riads, cliffside villas, and architectural mountain chalets chosen for intimacy, design, and local character.</p>
+              <span class="pillar-meta">Under 25 rooms average</span>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                  <path d="M7 2v20" />
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg>
+              </div>
+              <h3>Culinary Access</h3>
+              <p>Market walks with regional chefs, private vineyard harvests, and hearth-cooked suppers inside family homes.</p>
+              <span class="pillar-meta">Direct artisan partnerships</span>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </div>
+              <h3>Private Local Guides</h3>
+              <p>Navigate ancient quarters, alpine ridgelines, and hidden temples with scholars, mountaineers, and storytellers.</p>
+              <span class="pillar-meta">100% private pacing</span>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <h3>Restorative Wellness</h3>
+              <p>Forest bathing in Kyoto, thermal springs in the Alps, and sunrise yoga overlooking the emerald terraces of Ubud.</p>
+              <span class="pillar-meta">Mindful, unhurried days</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Custom Trip Planner / Cost Estimator -->
+    <section class="section planner-section" id="planner">
+      <div class="container">
+        <div class="planner-card reveal">
+          <div class="planner-left">
+            <p class="eyebrow">Interactive Trip Planner</p>
+            <h2 class="section-title">Design your <em>estimate</em></h2>
+            <p class="section-desc">Shape your ideal itinerary below to preview a transparent starting estimate. Send it straight to our specialists for a tailored proposal.</p>
+
+            <div class="planner-controls">
+              <div class="form-group">
+                <label for="plannerDest">Destination</label>
+                <select id="plannerDest">
+                  <!-- Populated by app.js -->
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="plannerDays">Duration: <strong id="plannerDaysLabel">7 nights</strong></label>
+                  <input type="range" id="plannerDays" min="3" max="14" value="7" class="range-input" />
+                  <div class="range-scale"><span>3 nights</span><span>14 nights</span></div>
+                </div>
+                <div class="form-group">
+                  <label>Travelers</label>
+                  <div class="stepper stepper-boxed">
+                    <button type="button" class="stepper-btn" id="plannerDecGuests" aria-label="Decrease guests">−</button>
+                    <span id="plannerGuestsValue">2 travelers</span>
+                    <button type="button" class="stepper-btn" id="plannerIncGuests" aria-label="Increase guests">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Travel Style</label>
+                <div class="style-tiers" id="styleTiers">
+                  <button type="button" class="tier-btn" data-multiplier="0.85" data-label="Boutique">
+                    <strong>Boutique</strong>
+                    <span>Charming 4★ stays</span>
+                  </button>
+                  <button type="button" class="tier-btn active" data-multiplier="1" data-label="Signature">
+                    <strong>Signature</strong>
+                    <span>Curated 5★ escapes</span>
+                  </button>
+                  <button type="button" class="tier-btn" data-multiplier="1.45" data-label="Private Luxury">
+                    <strong>Private Luxury</strong>
+                    <span>Villas &amp; yacht access</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Thoughtful Add-ons</label>
+                <div class="addons-grid" id="addonsGrid">
+                  <label class="addon-chip">
+                    <input type="checkbox" value="240" data-name="Private Airport Chauffeur" />
+                    <span>Airport Chauffeur</span>
+                    <em>+$240</em>
+                  </label>
+                  <label class="addon-chip">
+                    <input type="checkbox" value="380" data-name="Chef's Tasting Dinner" />
+                    <span>Chef's Dinner</span>
+                    <em>+$380</em>
+                  </label>
+                  <label class="addon-chip">
+                    <input type="checkbox" value="320" data-name="Editorial Photo Session" />
+                    <span>Photo Session</span>
+                    <em>+$320</em>
+                  </label>
+                  <label class="addon-chip">
+                    <input type="checkbox" value="460" data-name="Couples Spa Ritual" />
+                    <span>Spa Sanctuary</span>
+                    <em>+$460</em>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-summary">
+            <div class="summary-preview">
+              <img id="plannerPreviewImg" src="images/dest-kyoto.png" alt="Selected destination preview" />
+              <div class="summary-preview-overlay">
+                <span id="plannerRegionTag">Japan</span>
+                <h3 id="plannerTitleTag">Kyoto Seasons</h3>
+              </div>
+            </div>
+
+            <div class="summary-body">
+              <div class="summary-line">
+                <span>Accommodation &amp; local curation</span>
+                <strong id="summaryBase">$0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Style tier (<em id="summaryTierName">Signature</em>)</span>
+                <strong id="summaryTierAdj">Included</strong>
+              </div>
+              <div class="summary-line">
+                <span>Selected add-ons</span>
+                <strong id="summaryAddons">$0</strong>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-total">
+                <div>
+                  <span class="total-label">Estimated Total</span>
+                  <span class="total-per-person" id="summaryPerPerson">$0 per traveler</span>
+                </div>
+                <strong class="total-amount" id="summaryTotal">$0</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="reserveEstimateBtn">Reserve This Itinerary</button>
+              <p class="summary-note">No payment required today. Receive a custom day-by-day proposal within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Journal / Stories -->
+    <section class="section journal-section" id="journal">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">The Journal</p>
+            <h2 class="section-title">Field notes &amp; <em>dispatches</em></h2>
+          </div>
+          <p class="section-desc">Seasonal guides, architectural reflections, and conversations with the artisans who shape our routes.</p>
+        </div>
+
+        <div class="journal-grid reveal" id="journalGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="testimonials-shell reveal">
+          <p class="eyebrow">Traveler Stories</p>
+          <div class="testimonial-stage" id="testimonialStage">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="testimonial-controls">
+            <button type="button" class="round-btn" id="prevTestimonial" aria-label="Previous story">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Choose testimonial"></div>
+            <button type="button" class="round-btn" id="nextTestimonial" aria-label="Next story">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call To Action Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-content">
+            <p class="eyebrow eyebrow-light">Start Planning</p>
+            <h2>Ready to map out your next escape?</h2>
+            <p>Speak directly with a destination designer for a bespoke itinerary tailored around your dates, pace, and curiosities.</p>
+          </div>
+          <button type="button" class="btn btn-light open-booking-btn" data-trip="Bespoke Consultation">Request a Consultation</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand brand-light">
+            <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4" />
+              <path d="M2.8 14.2C6.4 10.8 9.2 10.8 12 13.4C14.8 16 17.6 16 21.2 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="15.8" cy="7.4" r="1.4" fill="currentColor" />
+            </svg>
+            <span class="brand-name">Terrene</span>
+          </a>
+          <p class="footer-tagline">Slow, considered travel across Europe, Asia, North Africa, and South America.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#destinations">Destinations</a>
+          <a href="#experiences">Experiences</a>
+          <a href="#planner">Trip Planner</a>
+          <a href="#journal">The Journal</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@terrene.travel">hello@terrene.travel</a>
+          <a href="tel:+14155550192">+1 (415) 555-0192</a>
+          <span>Lisbon · Kyoto · San Francisco</span>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h4>Seasonal Letters</h4>
+          <p>Quiet openings, off-peak routes, and field notes once a month.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Terrene Travel Co. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#destinations">Sustainability</a>
+          <a href="#experiences">Privacy</a>
+          <a href="#planner">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Destination Detail & Itinerary Modal -->
+  <div class="modal-backdrop" id="destModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="destModalTitle">
+    <div class="modal-panel modal-lg">
+      <button type="button" class="modal-close" data-close-modal="destModal" aria-label="Close destination details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="destModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Reader Modal -->
+  <div class="modal-backdrop" id="journalModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="modal-panel modal-md">
+      <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="Close article">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="journalModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking / Inquiry Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-panel modal-md">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close booking form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div id="bookingFormWrap">
+        <p class="eyebrow">Reservation Request</p>
+        <h2 id="bookingModalTitle" class="modal-heading">Begin your journey</h2>
+        <p class="modal-sub">Share your preferred dates and travel notes. A specialist will respond within 24 hours with a bespoke proposal.</p>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="form-group">
+            <label for="bookTrip">Selected Journey</label>
+            <input type="text" id="bookTrip" name="trip" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookName">Full Name</label>
+              <input type="text" id="bookName" name="name" placeholder="Maya Lin" required />
+            </div>
+            <div class="form-group">
+              <label for="bookEmail">Email Address</label>
+              <input type="email" id="bookEmail" name="email" placeholder="maya@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookDate">Preferred Departure</label>
+              <input type="date" id="bookDate" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="bookGuests">Travelers</label>
+              <input type="number" id="bookGuests" name="guests" min="1" max="16" value="2" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bookNotes">Preferences &amp; Special Notes</label>
+            <textarea id="bookNotes" name="notes" rows="3" placeholder="Tell us about pacing, celebrations, dietary wishes, or add-ons..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Inquiry</button>
+        </form>
+      </div>
+
+      <div id="bookingSuccess" class="booking-success hidden">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Inquiry received</h3>
+        <p id="bookingSuccessMsg"></p>
+        <div class="booking-ref">Reference: <strong id="bookingRefCode">TRN-0000</strong></div>
+        <button type="button" class="btn btn-outline" data-close-modal="bookingModal">Return to Terrene</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Side Drawer -->
+  <div class="drawer-backdrop" id="wishlistDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Saved destinations">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Saved List</p>
+          <h3>Your Shortlist</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeWishlistBtn" aria-label="Close shortlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="wishlistBody">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary btn-block" id="inquireShortlistBtn">Plan From My Shortlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
